@@ -1,5 +1,7 @@
 # ben4dev.vercel.app | Portfolio
 
+[![CI](https://github.com/Meseten/ben-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/Meseten/ben-dev/actions/workflows/ci.yml)
+
 Personal portfolio of Ben James Duag, systems & applications developer based in Cavite, Philippines. Terminal-aesthetic hero, macOS-style dock navigation, animated project filters, a dedicated showcase for the [krna](https://pypi.org/project/krna/) PyPI package, and content sourced from a single data file.
 
 ## Stack
@@ -69,3 +71,15 @@ Requires Node.js 20.9 or newer.
 - **Reduced motion.** Terminal, marquee, reveals, count-ups, and plot drawing degrade gracefully under `prefers-reduced-motion`.
 - **Accessible.** Labeled dock icons, keyboard-navigable accordion and filter tabs, visible focus rings, skip link, ARIA dialog semantics, responsive from 320 px up.
 - **SEO.** Dynamic Open Graph and Twitter images, JSON-LD Person schema, `robots.txt`, sitemap, semantic headings.
+
+## Tests
+
+`src/data/resume.test.ts` checks the data file the site renders: unique project
+slugs, required fields on every project and experience entry, and that every
+link is a valid https URL.
+
+```bash
+bun test
+```
+
+CI runs the tests, the typecheck, the lint and the production build.
